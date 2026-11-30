@@ -32,7 +32,8 @@ function makeFakeRED() {
             },
             registerType(id, fn) { ConfigNode = fn; }
         },
-        httpAdmin: { post() {} }
+        httpAdmin: { post() {} },
+        auth: { needsPermission: () => (req, res, next) => next() }
     };
     return {
         RED,
