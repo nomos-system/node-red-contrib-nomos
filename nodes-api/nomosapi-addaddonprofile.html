@@ -52,8 +52,8 @@
     <dl class="message-properties">
         <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">object</span></dt><dd>The payload object</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.profile <span class="property-type">string</span></dt><dd>Name of the Profile. Must not be empty or contain `/`, `\` or NUL. A hidden Profile must not carry the name of a built-in library Profile or start with `plugin_`. Otherwise the call is refused with errorCode 106.</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.hidden <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Hidden Profile</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.overwrite <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Overwrite if exists (the list entry is kept). The file it replaces is kept as `<profile>.json.bak`.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.hidden <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Hidden Profile<br>Default value: <code>false</code></dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.overwrite <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Overwrite if exists (the list entry is kept). The file it replaces is kept as `<profile>.json.bak`.<br>Default value: <code>false</code></dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.content <span class="property-type">object</span></dt><dd>Profile Content. Its `className` names the Addon's .csv file and may contain letters, digits, `_` and `-` only (or be empty), otherwise the call is refused with errorCode 106.</dd></dl>
 
     </dl>
