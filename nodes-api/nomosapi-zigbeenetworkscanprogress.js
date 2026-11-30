@@ -20,7 +20,7 @@ module.exports = function(RED) {
             });
         }
         else {
-            log(node.error, 'No nomos Controller Configuration');
+            log(node.error.bind(node), 'No nomos Controller Configuration');
         }
 
         //

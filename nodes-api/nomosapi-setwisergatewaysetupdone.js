@@ -19,7 +19,7 @@ module.exports = function(RED) {
                 // set topic and/or filter for topic
                 const topic = config.topic ? config.topic : config.name;
                 if(config.filter === true && msg.topic !== topic) {
-                    log(node.warn, 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
+                    log(node.warn.bind(node), 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
                     return;
                 }
                 // remember input topic for later output
@@ -44,7 +44,7 @@ module.exports = function(RED) {
             });
         }
         else {
-            log(node.error, 'No nomos Controller Configuration');
+            log(node.error.bind(node), 'No nomos Controller Configuration');
         }
     }
 

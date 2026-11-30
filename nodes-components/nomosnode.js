@@ -30,7 +30,7 @@ function nomosNode(filename, RED) {
                     // set topic and/or filter for topic
                     const topic = config.topic ? config.topic : config.name;
                     if(config.filter === true && msg.topic !== topic) {
-                        log(ID, node.warn, 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
+                        log(ID, node.warn.bind(node), 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
                         return;
                     }
                     // remember input topic for later output
@@ -47,11 +47,11 @@ function nomosNode(filename, RED) {
                     newPayload.value = base.actionParser(msg);
 
                     if(!newPayload.property || newPayload.property === '-none-') {
-                        log(ID, node.warn, 'No property set. Dropping message.');
+                        log(ID, node.warn.bind(node), 'No property set. Dropping message.');
                         return;
                     }
                     if(!newPayload.cid) {
-                        log(ID, node.warn, 'No component set. Dropping message.');
+                        log(ID, node.warn.bind(node), 'No component set. Dropping message.');
                         return;
                     }
 
@@ -64,7 +64,7 @@ function nomosNode(filename, RED) {
             }
         }
         else {
-            log(ID, node.error, 'No nomos Controller Configuration');
+            log(ID, node.error.bind(node), 'No nomos Controller Configuration');
         }
 
         //
