@@ -65,6 +65,10 @@
 <dl class="message-properties" style="border: none;"><dt>payload.statusTopic <span class="property-type">string</span></dt><dd>nomos Status Topic</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.subscriberTopic <span class="property-type">string</span></dt><dd>nomos Subscription Topic</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.publisherTopic <span class="property-type">string</span></dt><dd>nomos Publish Topic</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.discovery <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Whether the controller announces its devices in the Home Assistant MQTT discovery format (setting `discovery` of the MQTT skill). Always false while the controller is connected to a broker that is not its own</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.retain <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Whether the values under the publish topic stay on the broker (retained). True when the setting `retain` is on or when `discovery` is on</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.retainForced <span class="property-type">boolean</span></dt><dd><em>(optional)</em> True when values are retained only because `discovery` is on, while the setting `retain` itself is off</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.tls <span class="property-type">object</span></dt><dd><em>(optional)</em> The encrypted listener of the built-in broker, next to the plain one</dd></dl>
 
          </li>
          <li>API error

@@ -1,6 +1,6 @@
 <script type="text/javascript">
-    RED.nodes.registerType('nomosapi-getvehicleaccountvehicles', {
-        category: 'nomos Vehicles',
+    RED.nodes.registerType('nomosapi-getroonoutputs', {
+        category: 'nomos Roon',
         color: '#f1c7b2',
         defaults: {
             config: {value: '', type: 'nomos-hub', required: true},
@@ -12,13 +12,13 @@
         outputs: 2,
         outputLabels: ['Success', 'Error'],
         icon: 'nomos.svg',
-        paletteLabel: 'getVehicleAccountVehicles',
+        paletteLabel: 'getRoonOutputs',
         label: function() {
-            return this.name || 'getVehicleAccountVehicles';
+            return this.name || 'getRoonOutputs';
         }
     });
 </script>
-<script data-template-name="nomosapi-getvehicleaccountvehicles" type="text/x-red">
+<script data-template-name="nomosapi-getroonoutputs" type="text/x-red">
     <div class="form-row">
         <label for="node-input-config"><i class="fa fa-globe"></i> Controller</label>
         <input type="text" id="node-input-config">
@@ -37,9 +37,9 @@
         <label for="node-input-filter" style="width: 70%;">&nbsp;&nbsp;<i class="fa fa-filter"></i> Filter on Topic</label>
     </div>
 </script>
-<script data-help-name="nomosapi-getvehicleaccountvehicles" type="text/x-red">
-    <p>The service node represents <strong>getVehicleAccountVehicles</strong> nomos system API Function: <br>
-        Lists the vehicles of a vehicle brand access, so one can be chosen instead of typing its VIN; use the result with probeVehicle. Counts as one request against the car brand's quota; when it is used up the call fails with `rate_limited` and says when it is possible again. A brand that cannot list its vehicles answers with `type: not_supported`.<br>(Version 0.3.51 | <span class="pill-o">admin</span> User Permission needed)
+<script data-help-name="nomosapi-getroonoutputs" type="text/x-red">
+    <p>The service node represents <strong>getRoonOutputs</strong> nomos system API Function: <br>
+        Lists the outputs of the paired Roon Core with the zone each is in and whether it has been added, and the added outputs the core does not list.<br>(Version 0.3.53 | <span class="pill-o">admin</span> User Permission needed)
     </p>
     <ul>
         <li><strong>nomos Controller</strong>: The nomos system Controller connected to</li>
@@ -51,15 +51,13 @@
     <h3>Inputs</h3>
     <dl class="message-properties">
         <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">object</span></dt><dd>The payload object</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.accountId <span class="property-type">string</span></dt><dd>Access ID, as reported by getVehicleAccounts or by onVehicleAuthorization</dd></dl>
 
     </dl>
 
     <h3>Outputs</h3>
     <ol class="node-ports">
          <li>API result
-             <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">object</span></dt><dd>The payload object</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.vehicles <span class="property-type">array</span></dt><dd>The vehicles of the access; empty when the brand reports none. Pass a `vin` to probeVehicle.</dd></dl>
+             <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">array</span></dt><dd></dd></dl>
 
          </li>
          <li>API error
@@ -77,9 +75,9 @@
 
     <h3>References</h3>
     <ul>
-        <li><a href="https://apidocs.nomos-system.com/#operation-request-getVehicleAccountVehicles" target="_blank">getVehicleAccountVehicles nomos system API Documentation</a></li>
+        <li><a href="https://apidocs.nomos-system.com/#operation-request-getRoonOutputs" target="_blank">getRoonOutputs nomos system API Documentation</a></li>
         <li><a href="https://github.com/nomos-system" target="_blank">GitHub</a> - the nomos system GitHub Repository</li>
     </ul>
 
-    <div style="text-align: right"><em>Vehicles</em></div>
+    <div style="text-align: right"><em>Roon</em></div>
 </script>

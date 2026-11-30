@@ -62,6 +62,8 @@
 <dl class="message-properties" style="border: none;"><dt>payload.address <span class="property-type">string</span></dt><dd></dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.model <span class="property-type">string</span></dt><dd>Model name from the catalog, or null when the device is not in the catalog.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.application <span class="property-type">string | null</span></dt><dd>Id of the application in operation. When nothing is in operation: the id of the only application, or null when the device offers several and one has to be chosen.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.version <span class="property-type">object | null</span></dt><dd><em>(optional)</em> The version of the application program nomos uses for this device. Only for a device whose catalogue entry describes several versions (setKNXDeviceProgramVersion), null otherwise.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.versions <span class="property-type">array | null</span></dt><dd><em>(optional)</em> The versions on offer, null for a device whose catalogue entry describes one program only.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.applications <span class="property-type">array</span></dt><dd>The ways the device can be used, in the order to offer them. Exactly one is in operation at a time.</dd></dl>
 
          </li>

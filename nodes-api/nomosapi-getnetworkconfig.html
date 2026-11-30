@@ -61,7 +61,9 @@
 <dl class="message-properties" style="border: none;"><dt>payload.interfaces <span class="property-type">array</span></dt><dd>Network Interfaces Array</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.hostname <span class="property-type">string</span></dt><dd>Hostname</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.primaryInterface <span class="property-type">string</span></dt><dd><em>(optional)</em> Primary network interface</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.nameserver <span class="property-type">array</span></dt><dd>Global Nameserver Addresses</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.nameserver <span class="property-type">array</span></dt><dd>All name servers the controller uses, fixed and from DHCP, in the order they are asked</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.nameserverStatic <span class="property-type">array</span></dt><dd><em>(optional)</em> The fixed name servers, entered in the network settings (Version 0.3.53)</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.nameserverDhcp <span class="property-type">array</span></dt><dd><em>(optional)</em> The name servers DHCP added; they change with the network. Fixed ones are asked first (Version 0.3.53)</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.bridge <span class="property-type">object</span></dt><dd><em>(optional)</em> Network Bridge</dd></dl>
 
          </li>
