@@ -69,7 +69,8 @@ function newHub() {
             createNode(self) { nodeStubs(self); self.credentials = {}; },
             registerType(id, fn) { ConfigNode = fn; }
         },
-        httpAdmin: { post() {} }
+        httpAdmin: { post() {} },
+        auth: { needsPermission: () => (req, res, next) => next() }
     });
     const hub = {};
     ConfigNode.call(hub, { host: 'localhost', port: 1234 });

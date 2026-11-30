@@ -336,28 +336,29 @@ module.exports = function(RED) {
     // Proxy API endpoints for editor - routes requests through Node-RED server
     // so that authentication works with external controllers.
     // All parameters are sent via POST body to avoid credentials in URLs/logs.
-    // Server-side credentials are used when available (after deploy),
-    // otherwise falls back to credentials from the request body (before deploy).
-    RED.httpAdmin.post('/nomos-api/:nodeId', function(req, res) {
-        var body = req.body || {};
-        var apiPath = body.path;
-        var host = body.host;
-        var port = body.port;
-        if(!apiPath || !host || !port) {
-            return res.status(400).json({error: 'Missing path, host or port parameter'});
+    // Only signed-in editor users who may change flows can use it. The stored
+    // credentials of a deployed hub only ever go to that hub's own host and port;
+    // for any other target (an undeployed or edited hub) the caller has to send
+    // the credentials themselves.
+    RED.httpAdmin.post('/nomos-api/:nodeId', RED.auth.needsPermission('flows.write'), function(req, res) {
+        const body = req.body || {};
+        const apiPath = String(body.path || '');
+        if(!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*$/.test(apiPath)) {
+            return res.status(400).json({error: 'Invalid path parameter'});
         }
 
-        // Try server-side credentials first (deployed nodes), fall back to body (undeployed)
-        var credentials = RED.nodes.getCredentials(req.params.nodeId);
-        var username = (credentials && credentials.username) || body.username || '';
-        var password = (credentials && credentials.password) || body.password || '';
+        const target = proxyTarget(req.params.nodeId, body);
+        if(!target) {
+            return res.status(400).json({error: 'Missing or invalid host or port parameter'});
+        }
 
-        var targetUrl = 'http://' + host + ':' + port + '/nodered/v1/' + apiPath;
+        const targetUrl = 'http://' + target.host + ':' + target.port + '/nodered/v1/' + apiPath;
 
         axios.post(targetUrl, {}, {
+            timeout: 10000,
             headers: {
-                'auth-username': username,
-                'auth-password': password,
+                'auth-username': target.username,
+                'auth-password': target.password,
                 'auth-persistent': 'false'
             }
         })
@@ -369,4 +370,31 @@ module.exports = function(RED) {
             res.status(status).json({error: err.message});
         });
     });
+
+    function validHost(host) {
+        return /^[A-Za-z0-9.-]+$/.test(host) || /^\[[0-9A-Fa-f:.]+\]$/.test(host);
+    }
+
+    function validPort(port) {
+        return /^\d{1,5}$/.test(port) && Number(port) >= 1 && Number(port) <= 65535;
+    }
+
+    // Where the proxy sends a request, and with which credentials
+    function proxyTarget(nodeId, body) {
+        const hub = RED.nodes.getNode(nodeId);
+        const stored = hub && hub.type === ID ? RED.nodes.getCredentials(nodeId) : null;
+        const host = body.host === undefined ? '' : String(body.host);
+        const port = body.port === undefined ? '' : String(body.port);
+
+        // The deployed hub, addressed as deployed: its stored credentials
+        const sameTarget = !host || (host === String(hub && hub.host) && port === String(hub && hub.port));
+        if(stored && sameTarget) {
+            if(!validHost(String(hub.host)) || !validPort(String(hub.port))) return null;
+            return {host: String(hub.host), port: String(hub.port), username: stored.username || '', password: stored.password || ''};
+        }
+
+        // Anything else: only what the caller sends
+        if(!validHost(host) || !validPort(port)) return null;
+        return {host: host, port: port, username: String(body.username || ''), password: String(body.password || '')};
+    }
 };
