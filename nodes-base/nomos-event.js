@@ -22,7 +22,7 @@ module.exports = function(RED) {
                 // set topic and/or filter for topic
                 const topic = config.topic ? config.topic : config.name;
                 if(config.filter === true && msg.topic !== topic) {
-                    log(node.warn, 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
+                    log(node.warn.bind(node), 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
                     return;
                 }
                 // remember input topic for later output
@@ -36,7 +36,7 @@ module.exports = function(RED) {
                 }
 
                 if(newPayload.trigger === undefined) {
-                    log(node.warn, 'No trigger set. Dropping message.');
+                    log(node.warn.bind(node), 'No trigger set. Dropping message.');
                     return;
                 }
 
@@ -53,7 +53,7 @@ module.exports = function(RED) {
                         newPayload.__command = 'disableEvent';
                     break;
                     default:
-                        log(node.warn, 'Unknown trigger value \'' + newPayload.trigger + '\'. Dropping message.');
+                        log(node.warn.bind(node), 'Unknown trigger value \'' + newPayload.trigger + '\'. Dropping message.');
                         return;
                 }
                 delete newPayload.trigger;
@@ -71,7 +71,7 @@ module.exports = function(RED) {
             });
         }
         else {
-            log(node.error, 'No nomos Controller Configuration');
+            log(node.error.bind(node), 'No nomos Controller Configuration');
         }
 
         //
