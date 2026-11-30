@@ -26,39 +26,54 @@ function nomosNode(filename, RED) {
             });
 
             if(base.hasInput) {
-                node.on('input', function(msg) {
+                node.on('input', function(msg, send, done) {
+                    // Node-RED before 1.0 hands over the message only
+                    send = send || function() { node.send.apply(node, arguments); };
+                    done = done || function(err) { if(err) node.error(err, msg); };
+
                     // set topic and/or filter for topic
                     const topic = config.topic ? config.topic : config.name;
                     if(config.filter === true && msg.topic !== topic) {
                         log(ID, node.warn.bind(node), 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
+                        done();
                         return;
                     }
-                    // remember input topic for later output
+                    // the reply carries the input topic, unless one is configured
+                    const replyTopic = config.topic ? config.topic : (msg.topic ? msg.topic : '');
+                    // events take the topic of the last input, as they always did
                     node.topic_in = msg.topic ? msg.topic : '';
 
-                    let newPayload = msg.payload;
-                    if(typeof newPayload !== 'object') {
-                        newPayload = {};
+                    // a copy: the value below may be msg.payload itself, which must
+                    // not end up inside the command (a circular object)
+                    let newPayload = {};
+                    if(msg.payload !== null && typeof msg.payload === 'object') {
+                        newPayload = Object.assign({}, msg.payload);
                     }
 
+                    const cid = config.cid;
                     newPayload.__command = 'componentUpdate';
                     newPayload.property = node.propertyName;
-                    newPayload.cid = config.cid;
+                    newPayload.cid = cid;
                     newPayload.value = base.actionParser(msg);
 
                     if(!newPayload.property || newPayload.property === '-none-') {
                         log(ID, node.warn.bind(node), 'No property set. Dropping message.');
+                        done();
                         return;
                     }
                     if(!newPayload.cid) {
                         log(ID, node.warn.bind(node), 'No component set. Dropping message.');
+                        done();
                         return;
                     }
 
                     msg.payload = newPayload;
-                    node.nomosHub.emit(msg, function(result) {
-                        const topic = config.topic ? config.topic : node.topic_in;
-                        node.send([{payload: !result[msg.payload.cid], topic: topic}]);
+                    node.nomosHub.emit(msg, function(result, failure) {
+                        // the incoming message goes on, with everything else it carries (msg.res, ...)
+                        msg.payload = !(result && result[cid]);
+                        msg.topic = replyTopic;
+                        send([msg]);
+                        done(failure);
                     });
                 });
             }

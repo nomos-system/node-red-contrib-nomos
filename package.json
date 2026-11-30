@@ -18,6 +18,14 @@
 		"url": "https://github.com/nomos-system/node-red-contrib-nomos"
 	},
 	"homepage": "https://www.nomos-system.com",
+	"files": [
+		"nodes-base/",
+		"nodes-components/",
+		"nodes-api/*.js",
+		"nodes-api/*.html",
+		"nodes-api/icons/",
+		"SECURITY.md"
+	],
 	"node-red": {
 		"version": ">=2.0.0",
 		"nodes": {

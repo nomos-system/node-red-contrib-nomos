@@ -18,23 +18,28 @@ module.exports = function(RED) {
                 node.nomosHub.deregister(node, done);
             });
 
-            node.on('input', function(msg) {
+            node.on('input', function(msg, send, done) {
+                // Node-RED before 1.0 hands over the message only
+                send = send || function() { node.send.apply(node, arguments); };
+                done = done || function(err) { if(err) node.error(err, msg); };
+
                 // set topic and/or filter for topic
                 const topic = config.topic ? config.topic : config.name;
                 if(config.filter === true && msg.topic !== topic) {
                     log(node.warn.bind(node), 'msg.topic doesn\'t match configured value and filter is enabled. Dropping message.');
+                    done();
                     return;
                 }
-                // remember input topic for later output
-                node.topic_in = msg.topic ? msg.topic : '';
+                // the reply carries the input topic, unless one is configured
+                const replyTopic = config.topic ? config.topic : (msg.topic ? msg.topic : '');
 
                 let newPayload = msg.payload;
-                if(typeof newPayload !== 'object') {
+                if(newPayload === null || typeof newPayload !== 'object') {
                     newPayload = {};
                 }
 
                 if(!newPayload.variables) {
-                    newPayload.variables = Object.values(msg.payload).map(function(v) {
+                    newPayload.variables = Object.values(msg.payload === null || msg.payload === undefined ? {} : msg.payload).map(function(v) {
                         if(typeof v !== 'object') return v;
                         return null;
                     });
@@ -43,14 +48,12 @@ module.exports = function(RED) {
                 newPayload.profile = config.profile;
 
                 msg.payload = newPayload;
-                node.nomosHub.emit(msg, function(result) {
-                    const topic = config.topic ? config.topic : node.topic_in;
-                    if(result && result.errorCode) {
-                        node.send([{payload: true, topic: topic}]);
-                    }
-                    else {
-                        node.send([{payload: !result, topic: topic}]);
-                    }
+                node.nomosHub.emit(msg, function(result, failure) {
+                    // the incoming message goes on, with everything else it carries (msg.res, ...)
+                    msg.payload = (result && result.errorCode) ? true : !result;
+                    msg.topic = replyTopic;
+                    send([msg]);
+                    done(failure);
                 });
             });
         }

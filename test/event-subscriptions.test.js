@@ -118,7 +118,7 @@ test('event subscriptions attach on the v2 fallback socket too', async () => {
     const hub = newHub();
     const node = newSceneNode(hub, { config: 'hub1', eid: '3' });
 
-    rejectProbe(new Error('no v4 endpoint'));                   // probe fails, v2 fallback socket
+    rejectProbe(Object.assign(new Error('Request failed with status code 404'), { response: { status: 404 } }));                   // probe fails, v2 fallback socket
     await tick();
 
     fakeSocket.serverEmit('onSceneTriggered', { id: 3, stats: { day: 3 } });

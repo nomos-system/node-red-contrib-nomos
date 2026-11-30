@@ -119,7 +119,7 @@ test('api event node attaches on the v2 fallback socket too', async () => {
     const hub = newHub();
     const node = newApiNode(hub, 'nomosapi-oneventtriggered.js', { config: 'hub1', topic: 'ev' });
 
-    rejectProbe(new Error('no v4 endpoint'));
+    rejectProbe(Object.assign(new Error('Request failed with status code 404'), { response: { status: 404 } }));
     await tick();
 
     fakeSocket.serverEmit('onEventTriggered', { id: 1 });
@@ -140,10 +140,14 @@ test('closing an api event node removes its handler without touching hub.socket'
     assert.strictEqual(node.sent.length, 0, 'closed node must not fire any more');
 });
 
-test('no generated node and no template touches hub.socket directly', () => {
-    const dir = path.join(__dirname, '..', 'nodes-api');
-    const offenders = fs.readdirSync(dir)
-        .filter(f => f.endsWith('.js') || f.endsWith('.jstemplate'))
-        .filter(f => /nomosHub\.socket/.test(fs.readFileSync(path.join(dir, f), 'utf8')));
+test('no node and no template touches hub.socket directly', () => {
+    const offenders = [];
+    ['nodes-api', 'nodes-base', 'nodes-components'].forEach(function(folder) {
+        const dir = path.join(__dirname, '..', folder);
+        fs.readdirSync(dir)
+            .filter(f => f.endsWith('.js') || f.endsWith('.jstemplate'))
+            .filter(f => /nomosHub\.socket/.test(fs.readFileSync(path.join(dir, f), 'utf8')))
+            .forEach(f => offenders.push(folder + '/' + f));
+    });
     assert.deepStrictEqual(offenders, [], 'nodes must subscribe through hub.subscribeEvent()');
 });
