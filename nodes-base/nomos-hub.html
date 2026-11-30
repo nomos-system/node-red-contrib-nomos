@@ -22,7 +22,7 @@
             }
         },
         label: function() {
-            return this.host + ':' + this.port || '';
+            return this.host ? this.host + ':' + this.port : 'nomos-hub';
         },
         oneditprepare: function() {
             if(typeof getNomosHostSettings === 'function') {

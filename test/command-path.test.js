@@ -111,6 +111,8 @@ test('a command sent before the socket exists is buffered, not thrown away', asy
 
     resolveProbe();
     await tick();
+    assert.strictEqual(fakeSocket.emits.filter(e => e.name === 'getRooms').length, 0, 'not before the login');
+    connect(hub);
 
     const sentCommands = fakeSocket.emits.filter(e => e.name === 'getRooms');
     assert.strictEqual(sentCommands.length, 1, 'the buffered command must reach the socket');
@@ -121,8 +123,9 @@ test('buffered commands survive the v2 fallback path too', async () => {
     const node = newNode(hub, 'nodes-api/nomosapi-getrooms.js', { config: 'hub1', topic: 't' });
 
     node._handlers.input[0]({ payload: {}, topic: 't' });
-    rejectProbe(new Error('no v4 endpoint'));
+    rejectProbe(Object.assign(new Error('Request failed with status code 404'), { response: { status: 404 } }));
     await tick();
+    connect(hub);
 
     assert.strictEqual(fakeSocket.emits.filter(e => e.name === 'getRooms').length, 1);
 });
