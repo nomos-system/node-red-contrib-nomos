@@ -65,6 +65,10 @@
 <dl class="message-properties" style="border: none;"><dt>payload.version <span class="property-type">object | null</span></dt><dd><em>(optional)</em> The version of the application program nomos uses for this device. Only for a device whose catalogue entry describes several versions (setKNXDeviceProgramVersion), null otherwise.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.versions <span class="property-type">array | null</span></dt><dd><em>(optional)</em> The versions on offer, null for a device whose catalogue entry describes one program only.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.applications <span class="property-type">array</span></dt><dd>The ways the device can be used, in the order to offer them. Exactly one is in operation at a time.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.groupSecurity <span class="property-type">string | null</span></dt><dd><em>(optional)</em> How the device's group addresses stand, as getKNXBusDevices says it (Version 0.3.54).<br>Allowed values: <code>secured</code> <code>partial</code> <code>plain</code> <code>pending</code> <code>null</code> </dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.groupSecurityReason <span class="property-type">string | null</span></dt><dd><em>(optional)</em> Why `groupSecurity` is pending, null otherwise.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.groupSecurityReasonText <span class="property-type">string | null</span></dt><dd><em>(optional)</em> `groupSecurityReason` as a text in the client's language, as in getKNXBusDevices; null when it is null (Version 0.3.54).</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.groupAddresses <span class="property-type">object | null</span></dt><dd><em>(optional)</em> How many of the device's group addresses are secured, and how many stay plain.</dd></dl>
 
          </li>
          <li>API error

@@ -1,6 +1,6 @@
 {
 	"name": "node-red-contrib-nomos",
-	"version": "1.5.31",
+	"version": "1.5.32",
 	"description": "nomos system Node-RED Connector",
 	"scripts": {
 		"test": "node --test \"test/*.test.js\""
@@ -77,6 +77,7 @@
 			"createbackup": "nodes-api/nomosapi-createbackup.js",
 			"downloadbackup": "nodes-api/nomosapi-downloadbackup.js",
 			"getbackups": "nodes-api/nomosapi-getbackups.js",
+			"getbackupprotection": "nodes-api/nomosapi-getbackupprotection.js",
 			"addcamera": "nodes-api/nomosapi-addcamera.js",
 			"getcamera": "nodes-api/nomosapi-getcamera.js",
 			"getcameraerror": "nodes-api/nomosapi-getcameraerror.js",
@@ -627,6 +628,7 @@
 		"createbackup",
 		"downloadbackup",
 		"getbackups",
+		"getbackupprotection",
 		"addcamera",
 		"getcamera",
 		"getcameraerror",

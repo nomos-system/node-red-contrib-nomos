@@ -1,6 +1,6 @@
 <script type="text/javascript">
     RED.nodes.registerType('nomosapi-createbackup', {
-        category: 'nomos BackupRestore',
+        category: 'nomos Maintenance',
         color: '#f1c7b2',
         defaults: {
             config: {value: '', type: 'nomos-hub', required: true},
@@ -39,7 +39,7 @@
 </script>
 <script data-help-name="nomosapi-createbackup" type="text/x-red">
     <p>The service node represents <strong>createBackup</strong> nomos system API Function: <br>
-        Create a Backup. Error111 "Not enough storage space" when twice the size of the backed up folders and another 100 MB are not free on the disk<br>(Version 0.2.4 | <span class="pill-o">admin</span> User Permission needed)
+        Create a Backup. Error111 "Not enough storage space" when twice the size of the backed up folders and another 100 MB are not free on the disk. With a backup password set (setBackupPassword) the backup is encrypted with it, named `<name>.bkps` instead of `<name>.bkp`, and the reply says "protected": true; Error127 when the stored key cannot be read, in which case no backup is written rather than an unprotected one. Backups and restores run one at a time: a call waits for one that runs, for at most 5 minutes, then answers Error123 "Another backup or restore is running. Please try again later." without creating a backup. A call whose connection is closed while it waits stops waiting and creates none<br>(Version 0.2.4 | <span class="pill-o">admin</span> User Permission needed)
     </p>
     <ul>
         <li><strong>nomos Controller</strong>: The nomos system Controller connected to</li>
@@ -51,7 +51,7 @@
     <h3>Inputs</h3>
     <dl class="message-properties">
         <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">object</span></dt><dd>The payload object</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.name <span class="property-type">string</span></dt><dd><em>(optional)</em> Backup Name</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.name <span class="property-type">string</span></dt><dd><em>(optional)</em> Backup Name, with `.bkp`, `.bkps` or no extension. The backup gets `.bkps` when it is protected, `.bkp` otherwise, whichever one the name came with. Without a name it is `backup_<timestamp>`. A plain file name: one with a path separator, `.`, `..`, or nothing but an extension is refused with Error106.</dd></dl>
 
     </dl>
 
@@ -59,8 +59,9 @@
     <ol class="node-ports">
          <li>API result
              <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">object</span></dt><dd>The payload object</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.name <span class="property-type">string</span></dt><dd>Backup Name</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.name <span class="property-type">string</span></dt><dd>Backup Name, the file name in the backup folder: `<name>.bkps` when the backup is protected, `<name>.bkp` otherwise</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.url <span class="property-type">string</span></dt><dd>Download URL (Expires after 15 secs)</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.protected <span class="property-type">boolean</span></dt><dd>true when the backup is encrypted with the backup password (setBackupPassword); it is named `.bkps` then. false: no backup password is set, the file is in the old, unprotected format and named `.bkp`.</dd></dl>
 
          </li>
          <li>API error
@@ -82,5 +83,5 @@
         <li><a href="https://github.com/nomos-system" target="_blank">GitHub</a> - the nomos system GitHub Repository</li>
     </ul>
 
-    <div style="text-align: right"><em>BackupRestore</em></div>
+    <div style="text-align: right"><em>Maintenance</em></div>
 </script>

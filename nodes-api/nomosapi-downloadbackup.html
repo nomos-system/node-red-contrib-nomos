@@ -1,6 +1,6 @@
 <script type="text/javascript">
     RED.nodes.registerType('nomosapi-downloadbackup', {
-        category: 'nomos BackupRestore',
+        category: 'nomos Maintenance',
         color: '#f1c7b2',
         defaults: {
             config: {value: '', type: 'nomos-hub', required: true},
@@ -51,7 +51,7 @@
     <h3>Inputs</h3>
     <dl class="message-properties">
         <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">object</span></dt><dd>The payload object</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.name <span class="property-type">string</span></dt><dd>Backup Name</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.name <span class="property-type">string</span></dt><dd>Backup Name including its extension (`.bkp` or `.bkps`), as getBackups lists it; without one it is `<name>.bkp`, or `<name>.bkps` when only that one is there. Error106 for a name with a path separator, Error112 for a file that is not a backup.</dd></dl>
 
     </dl>
 
@@ -81,5 +81,5 @@
         <li><a href="https://github.com/nomos-system" target="_blank">GitHub</a> - the nomos system GitHub Repository</li>
     </ul>
 
-    <div style="text-align: right"><em>BackupRestore</em></div>
+    <div style="text-align: right"><em>Maintenance</em></div>
 </script>
