@@ -34,7 +34,7 @@ module.exports = function(RED) {
                 if(newPayload === null || typeof newPayload !== 'object') {
                     newPayload = {};
                 }
-                newPayload.__command = 'createBackup';
+                newPayload.__command = 'interviewZigBeeDevice';
 
                 msg.payload = newPayload;
                 node.nomosHub.emit(msg, function(result, failure) {

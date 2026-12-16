@@ -39,7 +39,7 @@
 </script>
 <script data-help-name="nomosapi-getknxbusdevicetables" type="text/x-red">
     <p>The service node represents <strong>getKNXBusDeviceTables</strong> nomos system API Function: <br>
-        Read the group address and association tables of one KNX device -- which group addresses it listens to, on which communication objects.<br>(Version 0.3.40 | <span class="pill-o">admin</span> User Permission needed)
+        Read the group address and association tables of one KNX device – which group addresses it listens to, on which communication objects.<br>(Version 0.3.40 | <span class="pill-o">admin</span> User Permission needed)
     </p>
     <ul>
         <li><strong>nomos Controller</strong>: The nomos system Controller connected to</li>
@@ -64,9 +64,9 @@
 <dl class="message-properties" style="border: none;"><dt>payload.mask <span class="property-type">string</span></dt><dd><em>(optional)</em> Mask version of the device.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.path <span class="property-type">string</span></dt><dd><em>(optional)</em> Which read strategy was used to reach each table: "property", "reference", "memory", or "unknown". When the two tables needed different strategies, this combines them, e.g. "property+memory".</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.own <span class="property-type">string</span></dt><dd><em>(optional)</em> The device's own individual address, taken from entry 0 of its address table, or null when that entry is not available for the strategy used.</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.partial <span class="property-type">boolean</span></dt><dd><em>(optional)</em> False means the table read is complete -- an empty table with partial:false means the device itself reports that it has no entries. True means the device could not deliver everything this call reads.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.partial <span class="property-type">boolean</span></dt><dd><em>(optional)</em> False means the table read is complete – an empty table with partial:false means the device itself reports that it has no entries. True means the device could not deliver everything this call reads.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.addresses <span class="property-type">object</span></dt><dd><em>(optional)</em> The device's group address table.</dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.associations <span class="property-type">object</span></dt><dd><em>(optional)</em> The device's association table -- which group address is linked to which communication object.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.associations <span class="property-type">object</span></dt><dd><em>(optional)</em> The device's association table – which group address is linked to which communication object.</dd></dl>
 
          </li>
          <li>API error

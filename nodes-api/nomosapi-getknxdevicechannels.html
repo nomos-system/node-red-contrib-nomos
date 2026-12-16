@@ -69,6 +69,8 @@
 <dl class="message-properties" style="border: none;"><dt>payload.groupSecurityReason <span class="property-type">string | null</span></dt><dd><em>(optional)</em> Why `groupSecurity` is pending, null otherwise.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.groupSecurityReasonText <span class="property-type">string | null</span></dt><dd><em>(optional)</em> `groupSecurityReason` as a text in the client's language, as in getKNXBusDevices; null when it is null (Version 0.3.54).</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.groupAddresses <span class="property-type">object | null</span></dt><dd><em>(optional)</em> How many of the device's group addresses are secured, and how many stay plain.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.deviceSecured <span class="property-type">boolean | null</span></dt><dd><em>(optional)</em> Whether the device itself is secured with KNX Data Secure; null when not known. A group address a button of this device joins stays encrypted only then (Version 0.3.55).</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.linkTargets <span class="property-type">array</span></dt><dd><em>(optional)</em> The functions of other devices commissioned in nomos that a push button of this device can operate directly (Version 0.3.55). A button function fits a target that offers every role in its `button.needs`.</dd></dl>
 
          </li>
          <li>API error

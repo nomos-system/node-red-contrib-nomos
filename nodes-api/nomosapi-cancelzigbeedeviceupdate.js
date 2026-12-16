@@ -34,7 +34,7 @@ module.exports = function(RED) {
                 if(newPayload === null || typeof newPayload !== 'object') {
                     newPayload = {};
                 }
-                newPayload.__command = 'getKNXCouplerSettings';
+                newPayload.__command = 'cancelZigBeeDeviceUpdate';
 
                 msg.payload = newPayload;
                 node.nomosHub.emit(msg, function(result, failure) {

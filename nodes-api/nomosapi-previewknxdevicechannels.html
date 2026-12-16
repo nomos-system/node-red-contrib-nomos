@@ -61,6 +61,9 @@
 <dl class="message-properties" style="border: none;"><dt>payload.address <span class="property-type">string</span></dt><dd></dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.application <span class="property-type">string | null</span></dt><dd>Id of the application the channels were planned for; null when the device is not in the catalog.</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.channels <span class="property-type">array</span></dt><dd>The channels as they would be configured, with their planned group addresses.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.extras <span class="property-type">array</span></dt><dd><em>(optional)</em> The extra objects as they would be configured, with their planned group addresses.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.needsLoad <span class="property-type">boolean</span></dt><dd><em>(optional)</em> True when the save changes what a push button's key does: it then programs the device completely and has to be sent with `load` true (Version 0.3.55).</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.links <span class="property-type">array</span></dt><dd><em>(optional)</em> One entry per group address a push button would borrow from the function it operates directly, with what that does to the encryption of the address (Version 0.3.55). A group address is encrypted exactly when every device commissioned onto it is secured, so an unsecured push button takes the encryption off.</dd></dl>
 
          </li>
          <li>API error

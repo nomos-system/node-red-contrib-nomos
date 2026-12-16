@@ -39,7 +39,7 @@
 </script>
 <script data-help-name="nomosapi-exportknxgroupaddresses" type="text/x-red">
     <p>The service node represents <strong>exportKNXGroupAddresses</strong> nomos system API Function: <br>
-        Export the KNX group addresses created on the controller -- and, on request, those of the imported projects -- with main and middle groups, names and datapoint types, as a file the ETS imports as group addresses.<br>(Version 0.3.41 | <span class="pill-o">admin</span> User Permission needed)
+        Export the KNX group addresses created on the controller – and, on request, those of the imported projects – with main and middle groups, names and datapoint types, as a file the ETS imports as group addresses.<br>(Version 0.3.41 | <span class="pill-o">admin</span> User Permission needed)
     </p>
     <ul>
         <li><strong>nomos Controller</strong>: The nomos system Controller connected to</li>
@@ -52,7 +52,7 @@
     <dl class="message-properties">
         <dl class="message-properties" style="border: none;"><dt>payload <span class="property-type">object</span></dt><dd>The payload object</dd></dl>
 <dl class="message-properties" style="border: none;"><dt>payload.format <span class="property-type">string</span></dt><dd><em>(optional)</em> xml (default): the ETS group address export, UTF-8. csv: the ETS three-level layout in the Windows character set, as the ETS reads it; characters outside it are replaced.<br>Allowed values: <code>xml</code> <code>csv</code> </dd></dl>
-<dl class="message-properties" style="border: none;"><dt>payload.includeProjects <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Default false: only the group addresses created on the controller -- by hand or by commissioning -- which an ETS project that the imported projects came from does not have yet. true adds the addresses of the imported projects, with any names and datapoint types changed on the controller. Main and middle groups carry the projects' names either way.</dd></dl>
+<dl class="message-properties" style="border: none;"><dt>payload.includeProjects <span class="property-type">boolean</span></dt><dd><em>(optional)</em> Default false: only the group addresses created on the controller – by hand or by commissioning – which an ETS project that the imported projects came from does not have yet. true adds the addresses of the imported projects, with any names and datapoint types changed on the controller. Main and middle groups carry the projects' names either way.</dd></dl>
 
     </dl>
 
